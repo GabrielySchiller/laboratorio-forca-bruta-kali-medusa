@@ -88,6 +88,32 @@ A verificação confirmou que o serviço FTP está disponível no ambiente de la
 
 
 
+### 7. Teste de conexão FTP manual
+
+Após confirmar que o serviço FTP estava ativo, foi realizado um teste de conexão a partir do Kali Linux com o objetivo de verificar se o servidor aceitava conexões e autenticações.
+
+**Comando utilizado:**
+
+```bash
+ftp 192.168.56.101
+```
+
+Durante a conexão, foram utilizadas as **credenciais padrão** do Metasploitable 2:
+
+- **Usuário:** `msfadmin`
+- **Senha:** `msfadmin`
+
+**Resultado obtido:**
+
+A autenticação foi realizada com sucesso, e o servidor retornou a mensagem `230 Login successful`, confirmando que as credenciais foram aceitas.
+
+Esse teste demonstrou que o serviço FTP está acessível e permite autenticação com as credenciais utilizadas.
+
+<img width="651" height="208" alt="07  Teste da conexão FTP (manualmente)" src="https://github.com/user-attachments/assets/1fc84bb3-1920-4450-8902-766f8b16e2e3" />
+
+
+
+
 ## Próximas etapas
 
 
