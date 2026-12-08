@@ -23,7 +23,7 @@ Também foi habilitada a opção de conexão do cabo de rede virtual nas configu
 
 ### 3. Primeiro acesso ao Metasploitable 2
 
-Após resolver um problema inicial relacionado à inicialização da máquina virtual, foi possível iniciar o Metasploitable 2 e realizar o login com as credenciais padrão do ambiente:
+Após resolver um problema inicial relacionado à inicialização da máquina virtual, foi possível iniciar o Metasploitable 2 e realizar o login com as **credenciais padrão** do ambiente teste:
 
 - **Usuário:** `msfadmin`
 - **Senha:** `msfadmin`
