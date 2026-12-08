@@ -9,6 +9,9 @@ Foi utilizado o **Oracle VM VirtualBox** para criar e configurar duas máquinas 
 
 As duas máquinas virtuais foram armazenadas em um HD externo para economizar espaço no armazenamento interno SSD do computador.
 
+<img width="1911" height="1012" alt="01  VMs criadas no VirtualBox (Kali Linux e Metasploitable 2)" src="https://github.com/user-attachments/assets/d882532c-f834-4095-a3da-55a9787d8277" />
+
+
 ### 2. Configuração da rede
 
 Foi configurada uma rede do tipo **Host-Only Adapter** no VirtualBox para permitir a comunicação entre as máquinas virtuais em um ambiente isolado.
