@@ -114,6 +114,44 @@ Esse teste demonstrou que o serviço FTP está acessível e permite autenticaç�
 
 
 
+
+### 8. Criação da wordlist
+
+Após confirmar o funcionamento do serviço FTP, foi criada uma pequena wordlist no Kali Linux para utilizar nos testes controlados de autenticação.
+
+Primeiramente, foi criada uma pasta para organizar os arquivos do laboratório:
+
+**Comando utilizado:**
+
+```bash
+mkdir -p ~/laboratorio-ftp
+```
+
+Em seguida, foi criado o arquivo `senhas.txt` utilizando o editor Nano:
+
+```bash
+nano ~/laboratorio-ftp/senhas.txt
+```
+
+Foram adicionadas cinco senhas fictícias, cada uma em uma linha, para compor a lista de testes.
+
+**Verificação do arquivo:**
+
+Para conferir se as informações foram salvas corretamente, foi utilizado o comando:
+
+```bash
+cat ~/laboratorio-ftp/senhas.txt
+```
+
+**Resultado obtido:**
+
+O arquivo foi criado com sucesso e seu conteúdo foi exibido no terminal, confirmando que a wordlist está pronta para ser utilizada no ambiente de laboratório.
+
+<img width="617" height="220" alt="08  Criacao de  uma wordlist para o teste FTP" src="https://github.com/user-attachments/assets/459a8c19-9281-4443-b28e-5d8a2c2d3cb7" />
+
+
+
+
 ## Próximas etapas
 
 
