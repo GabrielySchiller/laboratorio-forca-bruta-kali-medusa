@@ -18,12 +18,18 @@ Foi configurada uma rede do tipo **Host-Only Adapter** no VirtualBox para permit
 
 Também foi habilitada a opção de conexão do cabo de rede virtual nas configurações das máquinas.
 
+<img width="1117" height="637" alt="02  Configuração de rede Host-Only" src="https://github.com/user-attachments/assets/e03f2450-e173-415a-a77d-32da97712143" />
+
+
 ### 3. Primeiro acesso ao Metasploitable 2
 
 Após resolver um problema inicial relacionado à inicialização da máquina virtual, foi possível iniciar o Metasploitable 2 e realizar o login com as credenciais padrão do ambiente:
 
 - **Usuário:** `msfadmin`
 - **Senha:** `msfadmin`
+
+  <img width="758" height="442" alt="03  metasploitable-login" src="https://github.com/user-attachments/assets/39c56849-96ce-4247-a212-29f9b862bd42" />
+
 
 ### 4. Teste de conectividade entre as máquinas
 
@@ -39,6 +45,9 @@ ping -c 4 192.168.56.101
 
 O teste retornou respostas, confirmando a comunicação entre as duas máquinas virtuais.
 
+<img width="558" height="238" alt="04  Teste de conectividade kali e mestasploitable" src="https://github.com/user-attachments/assets/5461aef4-3138-4b14-8168-b4c6ebd90337" />
+
+
 ### 5. Verificação da ferramenta Medusa
 
 No Kali Linux, foi executado:
@@ -48,6 +57,9 @@ medusa -h
 ```
 
 O comando apresentou a tela de ajuda da ferramenta, confirmando que o Medusa está instalado e disponível para utilização.
+
+<img width="645" height="473" alt="05   Verificação do Medusa" src="https://github.com/user-attachments/assets/c2d13b3e-35bb-4533-8314-0fcbda76daf0" />
+
 
 ## Próximas etapas
 
