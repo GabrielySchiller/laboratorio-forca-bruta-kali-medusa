@@ -1,5 +1,7 @@
 # Laboratório de Testes de Força Bruta com Kali Linux e Medusa
 
+Projeto prático de cibersegurança utilizando Kali Linux, Medusa e ambientes vulneráveis (Metasploitable 2 e DVWA (Damn Vulnerable Web Application)) para simular ataques controlados de força bruta em serviços FTP, formulários web (DVWA) e SMB, além de documentar testes, resultados e medidas de mitigação.
+
 ### 1. Preparação do ambiente virtual
 
 Foi utilizado o **Oracle VM VirtualBox** para criar e configurar duas máquinas virtuais que serão utilizadas no laboratório:
