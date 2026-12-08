@@ -152,6 +152,44 @@ O arquivo foi criado com sucesso e seu conteúdo foi exibido no terminal, confir
 
 
 
+
+
+### 9. Simulação de força bruta FTP com Medusa
+
+Após preparar a wordlist, foi realizada uma simulação controlada de força bruta no serviço FTP do Metasploitable 2, utilizando a ferramenta Medusa a partir do Kali Linux.
+
+**Comando utilizado:**
+
+```bash
+medusa -h 192.168.56.101 -u msfadmin -P ~/laboratorio-ftp/senhas.txt -M ftp -t 1 -f
+```
+
+**Parâmetros utilizados:**
+
+- `-h`: endereço IP do Metasploitable 2.
+- `-u`: usuário utilizado no teste.
+- `-P`: caminho do arquivo de senhas.
+- `-M ftp`: módulo responsável pela autenticação FTP.
+- `-t 1`: execução com uma thread por vez.
+- `-f`: interrompe as tentativas após encontrar uma credencial válida.
+
+**Resultado obtido:**
+
+O Medusa realizou seis tentativas de autenticação e identificou uma combinação válida na última tentativa.
+
+A ferramenta apresentou a mensagem `ACCOUNT FOUND`, indicando que encontrou credenciais aceitas pelo serviço FTP.
+
+**Credencial identificada no laboratório:**
+
+- **Usuário:** `msfadmin`
+- **Senha:** `msfadmin`
+
+O resultado demonstrou, na prática, como uma wordlist pode ser utilizada em tentativas automatizadas de autenticação quando um serviço permite esse tipo de teste.
+
+<img width="646" height="398" alt="09  Simulação de força bruta FTP com Medusa" src="https://github.com/user-attachments/assets/1243842b-ca32-453c-b3af-f4147ec40d48" />
+
+
+
 ## Próximas etapas
 
 
