@@ -63,9 +63,34 @@ O comando apresentou a tela de ajuda da ferramenta, confirmando que o Medusa est
 <img width="645" height="473" alt="05   Verificação do Medusa" src="https://github.com/user-attachments/assets/c2d13b3e-35bb-4533-8314-0fcbda76daf0" />
 
 
+
+### 6. Verificação do serviço FTP
+
+Foi realizada uma verificação a partir do Kali Linux, utilizando a ferramenta Nmap para identificar se o serviço FTP estava ativo no Metasploitable 2 e qual versão estava em execução.
+
+**Comando utilizado:**
+
+```bash
+nmap -sV -p 21 192.168.56.101
+```
+
+**Resultado obtido:**
+
+- Host identificado como ativo.
+- Porta 21/tcp identificada como aberta.
+- Serviço FTP em execução.
+- Versão identificada: vsftpd 2.3.4.
+- Sistema identificado: Unix.
+
+A verificação confirmou que o serviço FTP está disponível no ambiente de laboratório, permitindo dar continuidade aos testes de autenticação.
+
+<img width="632" height="241" alt="06  Verificar se o FTP está ativo" src="https://github.com/user-attachments/assets/9f47db09-a8ed-4008-b547-fed1832ff889" />
+
+
+
 ## Próximas etapas
 
-- Identificar e verificar os serviços disponíveis no Metasploitable 2.
+
 - Realizar uma simulação controlada de força bruta no serviço FTP.
 - Configurar e testar o ambiente DVWA para estudar tentativas automatizadas em formulários web.
 - Explorar o serviço SMB e documentar um cenário controlado de password spraying.
