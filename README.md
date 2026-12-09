@@ -1,8 +1,8 @@
 # Laboratório de Testes de Força Bruta com Kali Linux e Medusa
 
-Projeto prático de cibersegurança que tem como objetivo compreender, na prática, o funcionamento de tentativas de autenticação por força bruta e *password spraying*, utilizando Kali Linux, Medusa e ambientes vulneráveis (Metasploitable 2 e DVWA — Damn Vulnerable Web Application).
+Projeto prático de cibersegurança que tem como objetivo compreender, na prática, o funcionamento de tentativas de autenticação por **força bruta** e **password spraying**, utilizando Kali Linux, Medusa e ambientes vulneráveis (Metasploitable 2 e DVWA — Damn Vulnerable Web Application).
 
-O laboratório envolve a configuração de máquinas virtuais, a execução e documentação de testes controlados nos serviços FTP, formulários web e SMB, além da análise dos resultados obtidos.
+O laboratório envolve a configuração de máquinas virtuais, a execução e documentação de testes controlados nos serviços **FTP, formulários web e SMB**, além da análise dos resultados obtidos.
 
 Também busca compreender os riscos envolvidos nesses cenários e estudar medidas de prevenção, como políticas de senhas fortes, limitação de tentativas de login, monitoramento de autenticações e bloqueio de acessos suspeitos.
 
@@ -196,7 +196,7 @@ O resultado demonstrou, na prática, como uma wordlist pode ser utilizada em ten
 <img width="646" height="398" alt="09  Simulação de força bruta FTP com Medusa" src="https://github.com/user-attachments/assets/1243842b-ca32-453c-b3af-f4147ec40d48" />
 
 
-## DVWA
+## DVWA (HTTP)
 Testes de autenticação em formulário web. Nesta etapa, foi utilizado o Damn Vulnerable Web Application, uma aplicação web intencionalmente vulnerável, disponibilizada no Metasploitable 2.
 
 ### 1. Inicialização do DVWA 
@@ -285,7 +285,7 @@ Os resultados foram tratados com cautela, sem considerar as combinações aprese
 
 
 ## SMB
-Nesta etapa, foi utilizado o protocolo SMB (Server Message Block), disponibilizado pela máquina Metasploitable 2, para analisar informações compartilhadas pelo serviço de rede. A ferramenta Enum4linux foi utilizada para identificar usuários, grupos, compartilhamentos e outras informações que podem estar expostas na rede.
+Nesta etapa, foi utilizado o protocolo SMB (Server Message Block), disponibilizado pela máquina Metasploitable 2, para analisar informações compartilhadas pelo serviço de rede. 
 
 ### 1. Enumeração do serviço SMB com Enum4linux
 
@@ -408,7 +408,7 @@ Após a realização dos testes, foram identificadas possíveis vulnerabilidades
 - Restringir o acesso ao serviço por meio de regras de firewall.
 - Monitorar tentativas de autenticação e bloquear acessos suspeitos.
 
-### 2. Formulário Web (DVWA)
+### 2. Formulário Web HTTP (DVWA)
 
 - Implementar políticas de senhas fortes.
 - Utilizar mecanismos de proteção contra tentativas excessivas de login, como limitação de requisições (*rate limiting*).
