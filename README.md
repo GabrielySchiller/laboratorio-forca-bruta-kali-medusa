@@ -23,7 +23,7 @@ Também foi habilitada a opção de conexão do cabo de rede virtual nas configu
 <img width="1117" height="637" alt="02  Configuração de rede Host-Only" src="https://github.com/user-attachments/assets/e03f2450-e173-415a-a77d-32da97712143" />
 
 
-## FTP
+
 
 ### 3. Primeiro acesso ao Metasploitable 2
 
@@ -64,7 +64,7 @@ O comando apresentou a tela de ajuda da ferramenta, confirmando que o Medusa est
 
 <img width="645" height="473" alt="05   Verificação do Medusa" src="https://github.com/user-attachments/assets/c2d13b3e-35bb-4533-8314-0fcbda76daf0" />
 
-
+## FTP
 
 ### 6. Verificação do serviço FTP
 
