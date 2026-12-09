@@ -1,6 +1,10 @@
 # Laboratório de Testes de Força Bruta com Kali Linux e Medusa
 
-Projeto prático de cibersegurança utilizando Kali Linux, Medusa e ambientes vulneráveis (Metasploitable 2 e DVWA — Damn Vulnerable Web Application) para simular ataques controlados de força bruta em serviços FTP, formulários web e SMB. O projeto envolve a configuração de máquinas virtuais, a execução e documentação dos testes, a análise dos resultados e o estudo de medidas de mitigação.
+Projeto prático de cibersegurança que tem como objetivo compreender, na prática, o funcionamento de tentativas de autenticação por força bruta e *password spraying*, utilizando Kali Linux, Medusa e ambientes vulneráveis (Metasploitable 2 e DVWA — Damn Vulnerable Web Application).
+
+O laboratório envolve a configuração de máquinas virtuais, a execução e documentação de testes controlados nos serviços FTP, formulários web e SMB, além da análise dos resultados obtidos.
+
+Também busca compreender os riscos envolvidos nesses cenários e estudar medidas de prevenção, como políticas de senhas fortes, limitação de tentativas de login, monitoramento de autenticações e bloqueio de acessos suspeitos.
 
 ### 1. Preparação do ambiente virtual
 
@@ -65,6 +69,7 @@ O comando apresentou a tela de ajuda da ferramenta, confirmando que o Medusa est
 <img width="645" height="473" alt="05   Verificação do Medusa" src="https://github.com/user-attachments/assets/c2d13b3e-35bb-4533-8314-0fcbda76daf0" />
 
 ## FTP
+Nesta etapa, foi utilizado o serviço **FTP (File Transfer Protocol)**, disponibilizado no Metasploitable 2, para realizar testes de autenticação e simular tentativas controladas de força bruta utilizando a ferramenta Medusa.
 
 ### 6. Verificação do serviço FTP
 
@@ -310,16 +315,123 @@ Cada usuário foi apresentado com seu respectivo RID (Relative Identifier), demo
 <img width="382" height="726" alt="14  enumeraçao com enum4linux" src="https://github.com/user-attachments/assets/b53af386-587c-4d80-843a-756b348d7b6f" />
 
 
-## Próximas etapas
+### 2. Criação das wordlists
+
+Após identificar os usuários disponíveis no sistema, foram criadas duas listas para utilização nos testes de autenticação SMB: uma contendo nomes de usuários e outra contendo possíveis senhas.
+
+**Lista de usuários:**
+
+```bash
+echo -e "user\nmsfadmin\nservice" > smb_users.txt
+```
+
+**Lista de senhas:**
+
+```bash
+echo -e "password\n123456\nWelcome123\nmsfadmin" > senhas_spray.txt
+```
+
+**Explicação dos comandos:**
+
+- `echo -e`: permite interpretar caracteres especiais, como `\n`, que representa uma quebra de linha.
+- `>`: cria o arquivo ou substitui seu conteúdo caso ele já exista.
+- `smb_users.txt`: arquivo que armazena os nomes de usuários.
+- `senhas_spray.txt`: arquivo que armazena as possíveis senhas utilizadas no teste.
+
+As listas foram preparadas para serem utilizadas na etapa seguinte, permitindo testar combinações de usuários e senhas no serviço SMB com Medusa dentro do ambiente controlado do laboratório.
+
+<img width="673" height="123" alt="15  Criação das wordlists SMB" src="https://github.com/user-attachments/assets/20eec093-ccfb-4715-aa71-9633684ae5c4" />
+
+
+### 3. Teste de autenticação SMB com Medusa
+
+Após a criação das wordlists, foi utilizada a ferramenta Medusa com o módulo `smbnt` para realizar testes controlados de autenticação no serviço SMB da máquina Metasploitable 2.
+
+**Comando utilizado:**
+
+```bash
+medusa -h 192.168.56.101 -U smb_users.txt -P senhas_spray.txt -M smbnt -t 2 -T 50
+```
+
+**Explicação dos parâmetros:**
+
+- `-h`: define o endereço IP do alvo.
+- `-U`: informa o arquivo contendo a lista de usuários.
+- `-P`: informa o arquivo contendo a lista de senhas.
+- `-M smbnt`: seleciona o módulo de autenticação SMB/NTLM.
+- `-t 2`: define duas tarefas paralelas por host.
+- `-T 50`: define o limite de tarefas paralelas para hosts.
+
+**Resultado obtido:**
+
+Durante a execução, a Medusa identificou uma **combinação válida** de credenciais:
+
+- **Usuário:** `msfadmin`
+- **Senha:** `msfadmin`
+
+A ferramenta apresentou a mensagem:
+
+```text
+ACCOUNT FOUND: [smbnt] Host: 192.168.56.101
+User: msfadmin Password: msfadmin
+[SUCCESS (ADMIN$ - Access Allowed)]
+```
+
+<img width="1351" height="563" alt="16 Teste de autenticação SMB com Medusa" src="https://github.com/user-attachments/assets/61e7f471-66fa-4571-9c92-6aec108da611" />
+
+
+### 4. Validação das credenciais encontradas
+
+Após a identificação das credenciais pela ferramenta Medusa, foi realizado um teste manual de autenticação no serviço SMB utilizando o usuário `msfadmin` e a senha `msfadmin`.
+
+O objetivo foi confirmar se as credenciais identificadas durante o teste automatizado permitiam o acesso ao serviço e ao compartilhamento disponibilizado pela máquina Metasploitable 2.
+
+**Comando utilizado:**
+
+```bash
+smbclient -L //192.168.56.101 -U msfadmin
+```
+
+
+<img width="858" height="400" alt="17  Teste de acesso SMB" src="https://github.com/user-attachments/assets/858b3417-403b-486c-bd7d-dd83cbb9af19" />
+
+
+## Recomendações de Segurança e Medidas de Mitigação
+
+Após a realização dos testes, foram identificadas possíveis vulnerabilidades relacionadas à autenticação e à exposição de informações nos serviços analisados. Para reduzir esses riscos, são recomendadas as seguintes medidas:
+
+### 1. FTP
+
+- Substituir o FTP tradicional por **SFTP ou FTPS**, utilizando criptografia na transferência de arquivos.
+- Utilizar senhas fortes e individuais para cada usuário.
+- Desabilitar contas padrão ou desnecessárias.
+- Restringir o acesso ao serviço por meio de regras de firewall.
+- Monitorar tentativas de autenticação e bloquear acessos suspeitos.
+
+### 2. Formulário Web (DVWA)
+
+- Implementar políticas de senhas fortes.
+- Utilizar mecanismos de proteção contra tentativas excessivas de login, como limitação de requisições (*rate limiting*).
+- Implementar bloqueio temporário após várias tentativas de autenticação inválidas.
+- Utilizar autenticação multifator (MFA), quando possível.
+- Garantir o uso de HTTPS para proteger os dados transmitidos.
+- Validar corretamente as credenciais no servidor e utilizar mensagens de erro que não exponham informações desnecessárias.
+
+### 3. SMB
+
+- Desabilitar o protocolo SMBv1 e utilizar versões mais recentes e seguras, como SMBv3.
+- Restringir o acesso às portas 139 e 445 por meio de regras de firewall.
+- Desabilitar contas desnecessárias e substituir credenciais padrão.
+- Utilizar senhas fortes e políticas adequadas de autenticação.
+- Restringir permissões de compartilhamento, concedendo somente o acesso necessário a cada usuário.
+- Limitar a enumeração de usuários e compartilhamentos para contas não autorizadas.
+
+### 4. Considerações finais
+
+Os testes realizados demonstraram a importância de proteger os serviços de rede e os mecanismos de autenticação contra acessos não autorizados. O uso de senhas fracas ou padrão, a exposição de informações sobre usuários e a ausência de controles contra tentativas repetidas de login podem aumentar os riscos de comprometimento de um sistema.
+
+A aplicação das medidas de mitigação apresentadas contribui para fortalecer a segurança dos serviços FTP, HTTP e SMB, reduzindo a possibilidade de ataques de força bruta e acessos indevidos.
 
 
 
 
-- Explorar o serviço SMB e documentar um cenário controlado de password spraying.
-- Apresentar recomendações de segurança e medidas de mitigação para cada cenário.
-
-## Objetivo do projeto
-
-Compreender, na prática, como funcionam tentativas de autenticação por força bruta e password spraying, utilizando ambientes vulneráveis e ferramentas de segurança em laboratório isolado.
-
-Além de executar os testes, o objetivo é compreender os riscos envolvidos e estudar formas de prevenção, como políticas de senhas fortes, limitação de tentativas de login, monitoramento de autenticações e bloqueio de acessos suspeitos.
