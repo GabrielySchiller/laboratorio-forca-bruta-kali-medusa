@@ -23,7 +23,7 @@ Também foi habilitada a opção de conexão do cabo de rede virtual nas configu
 <img width="1117" height="637" alt="02  Configuração de rede Host-Only" src="https://github.com/user-attachments/assets/e03f2450-e173-415a-a77d-32da97712143" />
 
 
-##FTP
+## FTP
 
 ### 3. Primeiro acesso ao Metasploitable 2
 
@@ -191,10 +191,10 @@ O resultado demonstrou, na prática, como uma wordlist pode ser utilizada em ten
 <img width="646" height="398" alt="09  Simulação de força bruta FTP com Medusa" src="https://github.com/user-attachments/assets/1243842b-ca32-453c-b3af-f4147ec40d48" />
 
 
-##DVWA
+## DVWA
 Testes de autenticação em formulário web. Nesta etapa, foi utilizado o Damn Vulnerable Web Application, uma aplicação web intencionalmente vulnerável, disponibilizada no Metasploitable 2.
 
-1. Inicialização do DVWA 
+### 1. Inicialização do DVWA 
 
 O acesso à aplicação foi realizado por meio do navegador Firefox, no Kali Linux, utilizando o endereço:
 
