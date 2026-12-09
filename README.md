@@ -279,6 +279,36 @@ Os resultados foram tratados com cautela, sem considerar as combinações aprese
 
 
 
+## SMB
+Nesta etapa, foi utilizado o protocolo SMB (Server Message Block), disponibilizado pela máquina Metasploitable 2, para analisar informações compartilhadas pelo serviço de rede. A ferramenta Enum4linux foi utilizada para identificar usuários, grupos, compartilhamentos e outras informações que podem estar expostas na rede.
+
+### 1. Enumeração do serviço SMB com Enum4linux
+
+Nesta etapa, foi utilizada a ferramenta **Enum4linux** no Kali Linux para realizar a enumeração de informações disponibilizadas pelo serviço SMB (Server Message Block) da máquina Metasploitable 2.
+
+O objetivo é identificar informações sobre o compartilhamento de arquivos, usuários, grupos e configurações do serviço SMB. Foi executado o seguinte comando no terminal do Kali Linux:
+
+```bash
+enum4linux -a 192.168.56.101 | tee enum4_output.txt
+```
+
+**Explicação dos parâmetros:**
+
+- `enum4linux`: ferramenta utilizada para enumeração de informações em serviços SMB.
+- `-a`: executa um conjunto de verificações de enumeração disponíveis na ferramenta.
+- `192.168.56.101`: endereço IP da máquina Metasploitable 2.
+- `|`: direciona a saída do primeiro comando para o próximo.
+- `tee enum4_output.txt`: exibe o resultado no terminal e salva uma cópia no arquivo `enum4_output.txt`.
+
+
+#### Resultado da enumeração de usuários
+
+Durante a execução do Enum4linux, foi possível identificar diversos usuários cadastrados no sistema Metasploitable 2, incluindo `root`, `msfadmin`, `www-data`, `postgres` e `mysql`.
+
+Cada usuário foi apresentado com seu respectivo RID (Relative Identifier), demonstrando que o serviço SMB disponibiliza informações sobre as contas existentes na máquina. O arquivo gerado permite consultar posteriormente as informações identificadas durante a enumeração, facilitando a análise e a documentação dos resultados.
+
+<img width="382" height="726" alt="14  enumeraçao com enum4linux" src="https://github.com/user-attachments/assets/b53af386-587c-4d80-843a-756b348d7b6f" />
+
 
 ## Próximas etapas
 
