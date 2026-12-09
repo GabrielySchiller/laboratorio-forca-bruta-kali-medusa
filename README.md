@@ -275,6 +275,9 @@ Não foi possível validar a autenticação automatizada por meio desse comando.
 Os resultados foram tratados com cautela, sem considerar as combinações apresentadas como credenciais válidas.
 
 <img width="643" height="458" alt="13  Teste de autenticação com Medusa (HTTP)" src="https://github.com/user-attachments/assets/6f72deae-07ad-4234-8367-93ba58fc44c5" />
+<img width="707" height="147" alt="13  autenticacao" src="https://github.com/user-attachments/assets/a14728f0-e4cb-4486-b578-72807f3d226e" />
+
+
 
 
 ## Próximas etapas
