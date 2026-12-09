@@ -23,6 +23,8 @@ Também foi habilitada a opção de conexão do cabo de rede virtual nas configu
 <img width="1117" height="637" alt="02  Configuração de rede Host-Only" src="https://github.com/user-attachments/assets/e03f2450-e173-415a-a77d-32da97712143" />
 
 
+##FTP
+
 ### 3. Primeiro acesso ao Metasploitable 2
 
 Após resolver um problema inicial relacionado à inicialização da máquina virtual, foi possível iniciar o Metasploitable 2 e realizar o login com as **credenciais padrão** do ambiente teste:
@@ -189,11 +191,24 @@ O resultado demonstrou, na prática, como uma wordlist pode ser utilizada em ten
 <img width="646" height="398" alt="09  Simulação de força bruta FTP com Medusa" src="https://github.com/user-attachments/assets/1243842b-ca32-453c-b3af-f4147ec40d48" />
 
 
+##DVWA
+Testes de autenticação em formulário web. Nesta etapa, foi utilizado o Damn Vulnerable Web Application, uma aplicação web intencionalmente vulnerável, disponibilizada no Metasploitable 2.
+
+1. Inicialização do DVWA 
+
+O acesso à aplicação foi realizado por meio do navegador Firefox, no Kali Linux, utilizando o endereço:
+
+http://192.168.56.101/dvwa
+
+<img width="493" height="461" alt="10  DVWA inicialização" src="https://github.com/user-attachments/assets/b6f07c16-2e0a-49b7-991b-601deb6627ce" />
+
+
+
 
 ## Próximas etapas
 
 
-- Realizar uma simulação controlada de força bruta no serviço FTP.
+
 - Configurar e testar o ambiente DVWA para estudar tentativas automatizadas em formulários web.
 - Explorar o serviço SMB e documentar um cenário controlado de password spraying.
 - Registrar os comandos, resultados e aprendizados de cada atividade.
