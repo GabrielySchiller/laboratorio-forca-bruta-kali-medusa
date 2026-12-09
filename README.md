@@ -245,17 +245,43 @@ cat ~/laboratorio-dvwa/users.txt
 cat ~/laboratorio-dvwa/senhas.txt
 ```
 
-Com as duas wordlists criadas, o ambiente ficou preparado para a próxima etapa: configurar o módulo `web-form` do Medusa e realizar os testes controlados de autenticação.
+Com as duas wordlists criadas, o ambiente ficou preparado para a próxima etapa: realizar os testes controlados de autenticação no medusa.
 
 
 
+### 3. Teste de autenticação com Medusa (HTTP)
+
+Foi realizada uma tentativa de testar a autenticação da tela principal do DVWA utilizando o módulo `http` da ferramenta Medusa 2.3.
+
+**Comando utilizado:**
+
+```bash
+medusa -h 192.168.56.101 -U ~/laboratorio-dvwa/users.txt -P ~/laboratorio-dvwa/senhas.txt -M http \
+-m PAGE:'/dvwa/login.php' \
+-m FORM:'username=^USER^&password=^PASS^&Login=Login' \
+-m 'FAIL=Login failed' -t 6
+```
+
+**Análise dos resultados:**
+
+Durante os testes, foram identificados resultados inconsistentes, incluindo possíveis falsos positivos. A saída da ferramenta apresentou combinações como `SUCCESS`, mesmo sem a confirmação de autenticação válida na aplicação.
+
+Ao investigar o módulo HTTP da versão 2.3, verificou-se que os parâmetros `PAGE`, `FORM` e `FAIL` utilizados no material do curso não constam entre as opções documentadas dessa instalação.
+
+**Conclusão:**
+
+Não foi possível validar a autenticação automatizada por meio desse comando. A incompatibilidade entre os parâmetros utilizados e o módulo HTTP instalado foi registrada como uma limitação técnica do experimento.
+
+Os resultados foram tratados com cautela, sem considerar as combinações apresentadas como credenciais válidas.
+
+<img width="643" height="458" alt="13  Teste de autenticação com Medusa (HTTP)" src="https://github.com/user-attachments/assets/6f72deae-07ad-4234-8367-93ba58fc44c5" />
 
 
 ## Próximas etapas
 
 
 
-- Configurar e testar o ambiente DVWA para estudar tentativas automatizadas em formulários web.
+
 - Explorar o serviço SMB e documentar um cenário controlado de password spraying.
 - Apresentar recomendações de segurança e medidas de mitigação para cada cenário.
 
