@@ -205,13 +205,58 @@ http://192.168.56.101/dvwa
 
 
 
+### 2. Preparação das wordlists
+
+Para realizar os testes de autenticação no formulário web do DVWA, foram criadas duas wordlists no Kali Linux: uma contendo possíveis nomes de usuário e outra contendo possíveis senhas.
+
+**Criação do diretório:**
+
+```bash
+mkdir -p ~/laboratorio-dvwa
+```
+
+**Criação da wordlist de usuários:**
+
+```bash
+nano ~/laboratorio-dvwa/users.txt
+```
+
+O arquivo foi preenchido com possíveis nomes de usuário para o ambiente de teste.
+
+<img width="367" height="183" alt="12  Criação da wordlist de usuários" src="https://github.com/user-attachments/assets/b26c8dd1-215f-47c7-b719-de25f548467d" />
+
+
+
+**Criação da wordlist de senhas:**
+
+```bash
+nano ~/laboratorio-dvwa/senhas.txt
+```
+
+O arquivo foi preenchido com possíveis senhas, incluindo a credencial padrão do DVWA (`admin` / `password`), utilizada como referência para validar o funcionamento do teste.
+
+<img width="470" height="257" alt="11  Criação da wordlist de senhas" src="https://github.com/user-attachments/assets/a1526ef5-b3bd-45dc-9613-68a22c30ace8" />
+
+
+**Verificação dos arquivos:**
+
+```bash
+cat ~/laboratorio-dvwa/users.txt
+cat ~/laboratorio-dvwa/senhas.txt
+```
+
+Com as duas wordlists criadas, o ambiente ficou preparado para a próxima etapa: configurar o módulo `web-form` do Medusa e realizar os testes controlados de autenticação.
+
+
+
+
+
 ## Próximas etapas
 
 
 
 - Configurar e testar o ambiente DVWA para estudar tentativas automatizadas em formulários web.
 - Explorar o serviço SMB e documentar um cenário controlado de password spraying.
-- Registrar os comandos, resultados e aprendizados de cada atividade.
 - Apresentar recomendações de segurança e medidas de mitigação para cada cenário.
 
 ## Objetivo do projeto
